@@ -1,0 +1,23 @@
+# BM-DDOS Nexus — Cloudflare Control Plane Configuration (LOCAL REFERENCE ONLY)
+# DO NOT DEPLOY TO PRODUCTION WITHOUT EXPLICIT USER APPROVAL.
+name = "bmddos-nexus-control-plane"
+main = "worker.ts"
+compatibility_date = "2026-01-15"
+
+# Control Plane stores ONLY metadata, search indices, badges, and revocation lists.
+# NEVER store developer private keys or large binary software packages in D1/KV.
+
+[[d1_databases]]
+binding = "NEXUS_DB"
+database_name = "bmddos_nexus_metadata"
+database_id = "LOCAL_PLACEHOLDER_DO_NOT_DEPLOY"
+
+[[kv_namespaces]]
+binding = "REVOCATION_KV"
+id = "LOCAL_PLACEHOLDER_DO_NOT_DEPLOY"
+
+[vars]
+ENVIRONMENT = "local-dev-only"
+DAILY_WRITE_BUDGET_CAP = "80000"
+DAILY_READ_BUDGET_CAP = "4000000"
+MAX_PACKAGE_METADATA_BYTES = "65536"

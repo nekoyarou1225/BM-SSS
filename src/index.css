@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-graphite-950: #111214;
+  --color-graphite-900: #17191C;
+  --color-graphite-800: #202226;
+  --color-graphite-700: #272A30;
+  --color-graphite-600: #383C43;
+  --color-graphite-100: #F1F2F4;
+  --color-graphite-300: #A4A8B0;
+  --color-accent-blue: #398DDF;
+  --color-accent-green: #65B98D;
+  --color-accent-red: #E34B50;
+  --color-accent-amber: #E1B45B;
+}
+
+@layer base {
+  html {
+    background-color: #111214;
+    color: #F1F2F4;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #398DDF;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbars for Graphite Dark workspace */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111214;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #383C43;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4B515B;
+}

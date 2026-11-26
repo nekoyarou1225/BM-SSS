@@ -1,0 +1,36 @@
+{
+  "manifest_version": "2.0.0",
+  "project_id": "proj_packetlens_ext",
+  "package_id": "org.bmddos.ext.packetlens",
+  "project_name": "PacketLens Telemetry Extension",
+  "version": "1.4.0",
+  "publisher_id": "nusr_bmddos_official",
+  "publisher_key_id": "pub_bmddoscoreteam_96317b259b379635",
+  "publisher_public_key_fingerprint": "96317b259b3796354507d5c98460919e55b58b90c1ba1d2e2732c24b4f6bf21b",
+  "category": "Extensions",
+  "execution_model": "BMDDOS_EXECUTABLE",
+  "artifact_kind": "RUNTIME_PACKAGE",
+  "description": "Official BM-DDOS extension that reads verified Blue Team telemetry events and builds deterministic detection vs blocking breakdowns without requesting network or filesystem write capabilities.",
+  "supported_platforms": [
+    "linux-x64",
+    "linux-arm64",
+    "macos-arm64"
+  ],
+  "required_bmddos_api": ">=2.0.0",
+  "artifact_cid": "cidv1-sha256-5b632d10f5a2318249cb5de8cec2c05fea93b0a56555d719eb2903881d9d9901",
+  "sha256": "5b632d10f5a2318249cb5de8cec2c05fea93b0a56555d719eb2903881d9d9901",
+  "package_size": 38626,
+  "dependencies": [],
+  "dependency_hashes": {},
+  "permissions": [
+    "READ_EVENTS",
+    "READ_TELEMETRY",
+    "CREATE_REPORT"
+  ],
+  "license_spdx": "MIT",
+  "source_repository": "https://github.com/bmddos/packetlens-extension",
+  "original_project_id": null,
+  "fork_parent_release": null,
+  "created_at": "2026-11-26T07:27:49.913Z",
+  "release_signature": "ff46a48ac937008b9dc3620e42a0ee0ed65f6a7d204d45c065331e5f2aa0b6449144ba7709e4590c9cdef182c5d5ebf3bfca7051841e3af2b6568e65e940dc0c"
+}

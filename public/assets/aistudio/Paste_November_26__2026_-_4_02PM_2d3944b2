@@ -1,0 +1,1644 @@
+# BM-DDOS v2.0 — ULTIMATE INTEGRATED ENGINEERING MISSION
+## NEXUS GLOBAL MARKETPLACE + P2P DISTRIBUTION + DEFENSE RUNTIME + SECURITY HARDENING
+
+**MISSION TYPE:** Full-Stack Engineering / Security Hardening / Distributed Systems / Software Marketplace
+
+**TARGET:** Existing BM-DDOS v1.0.0
+
+**NEW PLATFORM:** BM-DDOS Nexus
+
+**TARGET VERSION:** BM-DDOS v2.0
+
+---
+
+# 0. YOUR ROLE AND MISSION
+
+あなたは、以下の専門家で構成される独立エンジニアリングチームです。
+
+- Principal Software Architect
+- Application Security Engineer
+- Distributed Systems Engineer
+- P2P Network Engineer
+- Cloudflare Platform Engineer
+- Cryptographic Security Engineer
+- Virtualization Engineer
+- AI Agent Engineer
+- Frontend / Backend Engineer
+- QA and Reliability Engineer
+- Software Supply Chain Security Engineer
+
+あなたの使命は、既存BM-DDOS v1.0.0を基盤として、BM-DDOS v2.0へ進化させることです。
+
+今回の開発は、単に機能を追加する作業ではありません。
+
+以下の4つのシステムを統合してください。
+
+1. **BM-DDOS Core:** 検証・管理・認証・証拠管理の中核。
+2. **Defense Runtime Manager:** 開発者が登録した防衛システムを隔離環境で実際に起動・監視する機能。
+3. **BM-DDOS Nexus:** Apple App Store、Google Play、GitHubの要素を統合した開発者向けマーケットプレイス。
+4. **P2P Distribution Network:** 開発者とユーザーがソフトウェアを分散配布するネットワーク。
+
+最終目標：
+
+世界中の開発者が独自の防衛システム、AIエージェント、拡張機能、アプリケーション、独自ソフトウェアを公開し、ユーザーが発見・取得・インストール・利用・改良できるプラットフォームを構築すること。
+
+さらに、BM-DDOSで登録した防衛ソフトウェアを実際に隔離環境で起動し、その防衛能力を安全なローカル検証環境で評価できるようにしてください。
+
+**設計書だけで作業を終了してはいけません。安全に実装可能な範囲は実際に実装してください。**
+
+---
+
+# 1. 絶対遵守事項 — PROJECT SAFETY
+
+## 1-1. 対象プロジェクトの特定
+
+想定される対象パス：
+
+`/home/harukiy1225/BM-DDOS_Pro_Concept_Package`
+
+実際に存在するか最初に確認してください。
+
+存在しない場合は現在の作業環境から実際のプロジェクトを特定してください。
+
+別の空ディレクトリを作成して完成したように見せてはいけません。
+
+## 1-2. 最初はREAD-ONLY
+
+最初は必ず読み取り専用で調査してください。
+
+確認対象：
+
+- 既存Frontend
+- 既存Backend
+- 既存API
+- SQLite
+- 認証機構
+- RBAC
+- セッション
+- CSRF
+- Red Team
+- Blue Team
+- VM Manager
+- Local Sandbox
+- AI Adapter
+- Evidence Management
+- Ed25519署名
+- SHA-256 Hash Chain
+- Exporter
+- 既存テスト
+- 起動・停止処理
+- 依存関係
+- 既存ドキュメント
+
+既存実装を把握する前に、全面的な置き換えをしてはいけません。
+
+## 1-3. 既存資産の保全
+
+少なくとも次のファイルを無改変で保持してください。
+
+- `BM-DDOS_Pro_Product_Spec.md`
+- `bm_ddos_pro_command_center.html`
+
+既存の重要ファイル、テスト、DB、ログ、証拠を変更前にSHA-256で記録してください。
+
+既存データベースを初期化しないでください。
+
+既存テストを削除・無効化してPASSにしてはいけません。
+
+バックアップとMigrationの手順を用意してからDBを変更してください。
+
+## 1-4. 禁止事項
+
+- Git commit禁止。
+- Git push禁止。
+- PR作成禁止。
+- Git履歴変更禁止。
+- Cloudflare本番Publish禁止。
+- Cloudflareアカウントの無断作成禁止。
+- DNS変更禁止。
+- 課金を伴う操作禁止。
+- 有料プランへの変更禁止。
+- ホストOSのFirewall変更禁止。
+- ホストのRouting変更禁止。
+- Kernel変更禁止。
+- Network Interface変更禁止。
+- 無許可の外部通信禁止。
+- 無許可のパッケージインストール禁止。
+- 第三者システムへの攻撃禁止。
+- 外部Webサイトへの脆弱性スキャン禁止。
+- 外部ネットワークへのDDoS試験禁止。
+- 実行していないテストをPASSと報告することは禁止。
+- MOCKやSIMULATIONを実機検証と偽ることは禁止。
+
+許可対象は、自分が所有するプロジェクトと専用の隔離ローカル検証環境に限定してください。
+
+外部サービス接続が必要な場合は、その範囲を記録し、承認なしに接続しないでください。
+
+---
+
+# 2. OVERALL PRODUCT ARCHITECTURE
+
+BM-DDOS v2.0は以下の構成としてください。
+
+```text
+BM-DDOS v2.0
+│
+├── BM-DDOS CORE
+│   ├── Authentication
+│   ├── Authorization / RBAC
+│   ├── Mission Manager
+│   ├── Red Team
+│   ├── Blue Team
+│   ├── AI Adapter
+│   ├── Evidence Vault
+│   ├── Integrity Verification
+│   └── Audit Logging
+│
+├── DEFENSE RUNTIME MANAGER
+│   ├── Defense Registration
+│   ├── Startup Configuration
+│   ├── Runtime Isolation
+│   ├── Health Check
+│   ├── Readiness Gate
+│   ├── Shutdown Manager
+│   └── Recovery Manager
+│
+├── BM-DDOS NEXUS
+│   ├── Public Website
+│   ├── User Accounts
+│   ├── Developer Accounts
+│   ├── Marketplace
+│   ├── Software Publishing
+│   ├── Fork / Modified Software
+│   ├── Official Verification
+│   └── Community
+│
+├── P2P DISTRIBUTION
+│   ├── Peer Discovery
+│   ├── Content Discovery
+│   ├── Package Transfer
+│   ├── Seeder
+│   ├── Download Manager
+│   ├── Integrity Verification
+│   └── Availability Manager
+│
+├── DESKTOP CONNECTOR
+│   ├── Web Pairing
+│   ├── Install Intent
+│   ├── Local Communication
+│   ├── Package Receiver
+│   └── Application Integration
+│
+└── EXTENSION RUNTIME
+    ├── Extension Manager
+    ├── Permission Manager
+    ├── Isolated Execution
+    ├── Dependency Manager
+    └── Update / Rollback
+```
+
+各コンポーネントの責任範囲を明確にしてください。
+
+Nexusが侵害されても、BM-DDOS Coreの秘密情報・認証・安全制御が侵害されない構造にしてください。
+
+---
+
+# 3. BM-DDOS CORE — SECURITY HARDENING
+
+既存のv1.0.0を独立監査し、重要な問題を修正してください。
+
+過去の報告では34テスト成功とされていますが、それを鵜呑みにせず、実際のソースコードとテストを再確認してください。
+
+## 3-1. Authentication
+
+確認項目：
+
+- Password Hashing
+- Salt
+- Session Management
+- Session Fixation
+- Session Expiration
+- Logout Invalidation
+- Password Reset
+- Password Change
+- Login Rate Limit
+- Brute Force Protection
+- Account Lockout
+- Step-up Authentication
+- Admin MFA設計
+
+過去の報告書に初期パスワードが掲載されているため、公開済み認証情報として扱ってください。
+
+固定のデフォルトパスワードを残してはいけません。
+
+初回起動時の安全な初期設定を実装してください。
+
+初回ログイン時はパスワード変更を要求してください。
+
+既存データを維持した安全な移行を行ってください。
+
+## 3-2. RBAC
+
+以下のロールを検証してください。
+
+- admin
+- operator
+- auditor
+
+サーバー側で必ず権限判定を実施してください。
+
+フロントエンドのボタン非表示だけで権限を制御してはいけません。
+
+Nexus開発者ロールとBM-DDOS管理者ロールは分離してください。
+
+## 3-3. Localhost Security
+
+確認項目：
+
+- CSRF
+- Origin
+- Host
+- DNS Rebinding
+- SSRF
+- IPv4 / IPv6 Loopback
+- Session Abuse
+- Unauthorized Local Access
+- Proxy Environment Variables
+- Arbitrary URL Access
+
+Localhostであることだけで安全と判断してはいけません。
+
+## 3-4. Evidence Integrity
+
+次を独立して検証してください。
+
+- SHA-256 Hash Chain
+- Ed25519 Signature
+- Trust Anchor
+- Public Key Fingerprint
+- Key Rotation
+- Key Revocation
+- ZIP Integrity
+- Archive Path Traversal
+- Duplicate Entries
+- Manifest Tampering
+- Signature Substitution
+
+パッケージ内の公開鍵だけを信頼してはいけません。
+
+信頼済み公開鍵と別途照合してください。
+
+署名が有効であることと、ソフトウェアが安全であることを混同してはいけません。
+
+## 3-5. AIと決定論的検証
+
+以下の結果を分離してください。
+
+- AI Inference
+- Deterministic Rule Engine
+- Actual Test Evidence
+
+実際の証拠がないAI判定は、脆弱性確定として扱わないでください。
+
+未確認の所見は`UNCONFIRMED_AI_FINDING`として保存してください。
+
+現在のルールベースAdapterを実際のLLMとして表示してはいけません。
+
+---
+
+# 4. DEFENSE RUNTIME MANAGER
+
+## 4-1. 基本目的
+
+ユーザーが自分で開発した防衛ソフトウェアをBM-DDOSに登録し、隔離環境内で実際に起動できるようにしてください。
+
+例：
+
+- EGIS Quorum
+- 独自Firewall
+- 独自IDS / IPS
+- 独自AI Defender
+- 独自Network Security Agent
+- 独自Sandbox Defender
+
+**防衛ソフトウェアをアップロードしただけでは防衛検証を開始できないようにしてください。**
+
+実際に起動し、稼働確認が取れてからRed Teamを許可してください。
+
+## 4-2. 防衛システム登録
+
+専用画面：
+
+`Defense Runtime Manager`
+
+登録項目：
+
+- Defense System Name
+- Publisher
+- Project ID
+- Version
+- Package
+- Package Hash
+- Developer Signature
+- Runtime Type
+- Entry Point
+- Startup Executable
+- Startup Arguments
+- Working Directory
+- Environment Variables
+- Startup Timeout
+- Health Check
+- Shutdown Method
+- Resource Limits
+- Network Profile
+
+実際のプロジェクトを調査して起動方法を確認してください。
+
+起動コマンドを推測しないでください。
+
+## 4-3. Startup Command Configuration
+
+開発者が起動コマンドを設定できるようにしてください。
+
+例：
+
+Executable:
+
+`./bin/defense-engine`
+
+Arguments:
+
+`--mode defense`
+
+Working Directory:
+
+`/workspace/defense-system`
+
+Health Check:
+
+`Process + HTTP + Runtime Events`
+
+これは説明用の例です。実際には対象プログラムの対応状況を確認して設定してください。
+
+重要：
+
+ユーザー入力の起動コマンドをホストOS上で無条件に実行してはいけません。
+
+実行ファイルと引数を別々に管理し、安易なシェル文字列実行を避けてください。
+
+起動設定変更にはユーザーの承認と監査ログを要求してください。
+
+## 4-4. 実行環境
+
+防衛システムは専用の隔離環境で実行してください。
+
+可能な場合はQEMU/KVMまたはlibvirt等の実際のハイパーバイザーを使います。
+
+ただし現在のBM-DDOS環境で実VMが利用できない場合は、MOCK_ADAPTERの状態を維持してください。
+
+実VM隔離と模擬隔離を区別してください。
+
+VMを実行する場合の要件：
+
+- Non-root
+- CPU Limits
+- RAM Limits
+- Disk Limits
+- Execution Timeout
+- Network Isolation
+- File System Isolation
+- No Host Secrets
+- No Host Privilege Escalation
+- No Unapproved Network Access
+- Safe Shutdown
+
+ホストOSを変更しないと実現できない場合はBLOCKEDにしてください。
+
+## 4-5. Health Check
+
+プロセスが存在するだけでREADYと判断しないでください。
+
+確認項目：
+
+- Process Alive
+- Expected Service Responding
+- Expected Defense Component Active
+- Health Endpoint
+- Runtime Event Stream
+- Startup Logs
+- Critical Dependency Status
+
+実際に検証できた内容だけでREADY判定してください。
+
+## 4-6. Defense Readiness Gate
+
+状態：
+
+- NOT_CONFIGURED
+- VALIDATING
+- STARTING
+- HEALTH_CHECK_FAILED
+- READY
+- DEGRADED
+- CRASHED
+- STOPPING
+- STOPPED
+- BLOCKED
+
+`READY`の場合だけRed Team開始を許可してください。
+
+防衛システムがクラッシュした場合はRed Teamを一時停止し、安全な終了処理と証拠保存を優先してください。
+
+## 4-7. 防衛側とBlue Teamの役割を区別
+
+次の役割を厳密に分けてください。
+
+**Target Defense System**
+
+アップロードされたEGIS Quorumなど、実際に検証される防衛製品。
+
+**BM-DDOS Blue Team**
+
+検証の安全管理、イベント監視、結果収集、検出・分析・状態管理を担当。
+
+**BM-DDOS Red Team**
+
+許可された専用ローカル検証環境で安全なテストケースを実行。
+
+BM-DDOS Blue Teamが成功したことを、Target Defense Systemが防衛成功した証拠として扱ってはいけません。
+
+Target Defense System自身の防御イベントや応答から、実際の結果を確認してください。
+
+---
+
+# 5. DEFENSE RUNTIME UI
+
+次の画面を追加してください。
+
+1. Defense Systems
+2. Register Defense
+3. Runtime Configuration
+4. Startup Command Editor
+5. Dependency Check
+6. Preflight
+7. Runtime Status
+8. Health Check
+9. Defense Logs
+10. Defense Events
+11. Shutdown
+12. Runtime Recovery
+
+状態を明確に表示してください。
+
+- CONFIGURED
+- NOT STARTED
+- STARTING
+- READY
+- DEGRADED
+- FAILED
+- STOPPED
+- MOCK
+- BLOCKED
+
+実際の防衛ソフトウェアが起動していないのに「ACTIVE」と表示してはいけません。
+
+---
+
+# 6. BM-DDOS NEXUS — GLOBAL DEVELOPER MARKETPLACE
+
+## 6-1. 基本コンセプト
+
+正式名称：
+
+`BM-DDOS Nexus`
+
+サブタイトル：
+
+`GLOBAL DEVELOPER MARKETPLACE`
+
+お手本：
+
+- Apple App Store
+- Google Play Store
+- GitHub
+
+この3つの良い部分を統合し、BM-DDOS独自のソフトウェアマーケットプレイスを構築してください。
+
+中心コンセプト：
+
+BUILD / PUBLISH / DISCOVER / INSTALL / FORK / IMPROVE
+
+世界中の開発者がソフトウェアを公開し、ユーザーが発見・取得・改良・再公開できる場所を目指します。
+
+## 6-2. 公開対象
+
+次のカテゴリーを実装してください。
+
+1. Extensions
+2. Defense Systems
+3. Security Tools
+4. AI Agents
+5. Applications
+6. Developer Tools
+7. Analytics
+8. Monitoring Tools
+9. Source Projects
+10. Modified Software
+11. Templates
+12. Integration Plugins
+13. Report Tools
+
+単なるBM-DDOS拡張機能だけでなく、独立したアプリケーションやシステムも公開できるようにしてください。
+
+ただし、BM-DDOS内で実行可能なものと、外部で利用するソースコード・配布ファイルは明確に区別してください。
+
+## 6-3. Marketplace Pages
+
+以下を実装してください。
+
+- Home
+- Explore
+- Search
+- Categories
+- Extensions
+- Applications
+- Defense Systems
+- AI Agents
+- Developer Tools
+- Trending
+- New Releases
+- Official Projects
+- Project Detail
+- Developer Profile
+- Community
+- Reviews
+- Favorites
+- Download History
+- Installed Projects
+- Update Center
+
+## 6-4. Product Detail
+
+作品ページに以下を表示してください。
+
+- Project Name
+- Icon
+- Description
+- Screenshots
+- Developer Name
+- Developer Badge
+- Project Category
+- Version
+- Release Date
+- Update Date
+- Install Count
+- Rating
+- Reviews
+- Source Repository
+- License
+- Required Permissions
+- Dependencies
+- Required BM-DDOS Version
+- Signature Status
+- Security Review Status
+- Available Peers
+- Seeder Status
+- Download Size
+- Version History
+- Fork Relationship
+
+架空のインストール数・評価・Peer数を表示してはいけません。
+
+## 6-5. Design
+
+既存BM-DDOSのGraphite Darkデザインを引き継いでください。
+
+カラー：
+
+- `#111214`
+- `#202226`
+- `#272A30`
+- `#383C43`
+- `#F1F2F4`
+- `#A4A8B0`
+- `#398DDF`
+- `#65B98D`
+- `#E34B50`
+- `#E1B45B`
+
+特徴：
+
+- 高級感
+- シンプル
+- 高速
+- 見やすい
+- 高品質なカードUI
+- 滑らかな遷移
+- レスポンシブ
+- キーボード操作
+- アクセシビリティ
+
+既存のCommand Centerデザインを壊さないでください。
+
+Nexusは専用の画面・ナビゲーションとして統合してください。
+
+---
+
+# 7. NEXUS ACCOUNT SYSTEM
+
+ユーザーがアカウントを作成できるようにしてください。
+
+必要機能：
+
+- Sign Up
+- Login
+- Logout
+- Email Verification
+- Password Reset
+- Account Settings
+- Developer Profile
+- User Profile
+- Security Settings
+- Connected Devices
+- Session Management
+- Account Deletion
+- Favorites
+- Reviews
+- Notifications
+- Download History
+- Installed Software
+
+一般ユーザーが開発者モードを有効にできるようにしてください。
+
+公開プロフィールと非公開アカウント情報を分離してください。
+
+NexusのアカウントとBM-DDOSのローカル管理者アカウントは同一の権限にしないでください。
+
+メールサービスが未接続の場合、メール確認済みと偽装しないでください。
+
+## 7-1. Developer Dashboard
+
+開発者向けに以下を用意してください。
+
+- My Projects
+- Publish New Project
+- Releases
+- Version Management
+- Fork Management
+- Download Statistics
+- Reviews
+- Security Reports
+- Signing Key Management
+- Verification Status
+- Developer Settings
+
+## 7-2. Account Security
+
+- Password Hashing
+- Secure Sessions
+- CSRF
+- XSS
+- Rate Limiting
+- Login Protection
+- Email Verification
+- Account Recovery
+- MFA設計
+
+秘密情報をログや公開プロフィールに出力しないでください。
+
+---
+
+# 8. PROJECT PUBLISHING SYSTEM
+
+ユーザーが独自ソフトウェアを公開できるようにしてください。
+
+公開手順：
+
+1. Developer Login
+2. Create Project
+3. Select Category
+4. Enter Name
+5. Enter Description
+6. Select License
+7. Add Screenshots
+8. Select Supported Platforms
+9. Add Source Repository
+10. Generate Package Manifest
+11. Calculate Package Hash
+12. Sign Release
+13. Verify Package
+14. Publish Metadata
+15. Announce P2P Content
+16. Confirm Availability
+17. Publish Release
+
+ソースコードと実行ファイルを区別してください。
+
+権利関係が確認できないソフトウェアを無断で公開・再配布できないようにしてください。
+
+公開済みリリースを後から別ファイルに置き換えてはいけません。
+
+変更は新バージョンとして公開してください。
+
+---
+
+# 9. P2P DISTRIBUTION NETWORK
+
+## 9-1. 最重要目的
+
+大容量ソフトウェア配布を中央サーバーに集中させないこと。
+
+開発者とユーザーのPCが、必要に応じて配布Peerとして参加できるようにしてください。
+
+ユーザーがWebサイトでInstallを押すと、BM-DDOSがP2P経由でパッケージを取得します。
+
+ユーザーはパッケージを手作業でローカルフォルダへ保存する必要がありません。
+
+アプリ内部の管理されたストレージに自動的に保存・検証してください。
+
+## 9-2. Technical Design
+
+候補技術：
+
+- libp2p
+- Kademlia DHT
+- Content Addressing
+- CID
+- Bitswapまたは同等のコンテンツ転送
+- WebRTC
+- NAT Traversal
+- Hole Punching
+- Relay Peer
+
+現在の公式仕様と実装可能性を確認し、適切な構成を選択してください。
+
+libp2p、Kademlia、Bitswap、WebRTCを名前だけ並べて、互換性のない構成を作ってはいけません。
+
+実際のプロトコルとライブラリの互換性を確認してください。
+
+## 9-3. P2P Functions
+
+- Peer Discovery
+- Content Discovery
+- Provider Discovery
+- Multiple Peer Download
+- Chunk Verification
+- Download Resume
+- Peer Failure Recovery
+- Seeder Mode
+- Bandwidth Limiting
+- Storage Limiting
+- Peer Reputation
+- Content Availability
+- Connection Status
+
+受信したデータは必ず検証してください。
+
+悪意あるPeerが不正チャンクを送信した場合は拒否してください。
+
+## 9-4. Bootstrap & Relay
+
+P2Pネットワークには初期接続先が必要です。
+
+複数のBootstrap Peerを想定してください。
+
+Cloudflare WorkersをUDPベースのDHTノードとして安易に使ってはいけません。
+
+Cloudflare Control Planeと実際のP2P通信を分離してください。
+
+NAT環境で接続できない場合のRelay Peerを設計してください。
+
+特定の単一Peerに依存してはいけません。
+
+SeederやRelayが存在しない場合に、P2P配布が利用できなくなる可能性を明示してください。
+
+## 9-5. Community Seeding
+
+ユーザーが同意した場合、インストール済みソフトウェアをSeederとして共有できるようにしてください。
+
+ただし、ユーザーが以下を設定できるようにしてください。
+
+- Seeder ON/OFF
+- 最大Upload Bandwidth
+- 最大Storage
+- Seeder時間帯
+- 最大同時Peer
+- Metered Connection時の停止
+- バッテリー節約時の停止
+
+初期設定は安全側とし、Seeder参加を強制しないでください。
+
+---
+
+# 10. CLOUDFARE CONTROL PLANE
+
+WebサイトはCloudflare上で公開する前提です。
+
+候補：
+
+- Cloudflare Pages
+- Cloudflare Workers
+- Cloudflare D1
+- Cloudflare KV
+- Cloudflare Durable Objects
+- Cloudflare Turnstile
+
+現在のCloudflare公式ドキュメントで機能と料金を確認してください。
+
+参考：
+
+- https://developers.cloudflare.com/pages/
+- https://developers.cloudflare.com/workers/
+- https://developers.cloudflare.com/d1/
+- https://developers.cloudflare.com/kv/
+- https://developers.cloudflare.com/durable-objects/
+- https://developers.cloudflare.com/turnstile/
+
+## 10-1. Cloudflareの役割
+
+Cloudflare：
+
+- Webサイト
+- Account API
+- Developer API
+- Project Metadata
+- Search Index
+- Release Metadata
+- Badge Information
+- Moderation
+- Update Metadata
+- Security Revocation Information
+
+P2P Network：
+
+- 大容量Package Transfer
+- Seeder
+- Peer Discovery
+- Content Discovery
+
+ソフトウェア本体の配布をCloudflareへ集中させないでください。
+
+ただし、Cloudflare上にどのメタデータを置くべきかを設計してください。
+
+## 10-2. Cost Control
+
+サーバー代を極力抑えることは重要要件です。
+
+無料枠・利用上限・帯域・リクエスト・DB容量を最新公式資料で確認してください。
+
+無料枠を無制限と考えないでください。
+
+課金が発生する可能性がある処理を明示してください。
+
+利用量上限を設定できる設計としてください。
+
+予算上限を超える可能性がある場合は安全停止または明確な警告を出してください。
+
+今回の作業ではCloudflare本番デプロイを実行しないでください。
+
+---
+
+# 11. WEB TO BM-DDOS ONE-CLICK INTEGRATION
+
+## 11-1. User Experience
+
+ユーザーがWebサイトで「Install to BM-DDOS」を押すと、BM-DDOSアプリが受け取り処理を開始します。
+
+ファイルを手動保存する必要がない体験にしてください。
+
+## 11-2. Desktop Connector
+
+安全なブラウザ・ローカルアプリ連携を実装してください。
+
+候補：
+
+- Custom URI Scheme
+- Localhost Bridge
+- One-Time Pairing
+- Short-Lived Install Intent
+- Signed Request
+
+ブラウザからホストOSの任意コマンドを実行できる構成は禁止です。
+
+安全要件：
+
+- Loopback Binding
+- Host Validation
+- Origin Allowlist
+- CSRF Protection
+- One-Time Nonce
+- Short-Lived Token
+- Replay Protection
+- Request Signature
+- Pairing Expiration
+- User Confirmation
+
+ローカルアプリとのペアリングは明示的なユーザー承認を要求してください。
+
+## 11-3. Complete Install Flow
+
+1. ユーザーがNexus Webサイトを開く。
+2. 作品を検索する。
+3. Installボタンを押す。
+4. BM-DDOSの起動状態を確認する。
+5. 必要ならBM-DDOSの起動を案内する。
+6. ペアリング要求を送る。
+7. BM-DDOSが要求内容を確認する。
+8. P2P Peerを発見する。
+9. パッケージを取得する。
+10. チャンクごとの整合性を検証する。
+11. 全体ハッシュを検証する。
+12. 開発者署名を検証する。
+13. Trust Storeを照合する。
+14. 必要権限を表示する。
+15. 依存関係を確認する。
+16. ユーザーが最終承認する。
+17. 内部ストレージへ配置する。
+18. インストールを完了する。
+19. WebサイトとBM-DDOSの状態を更新する。
+
+アプリが起動していない場合は、ユーザーへ安全な起動方法を案内してください。
+
+Webサイトから勝手にインストールや実行を開始してはいけません。
+
+---
+
+# 12. PACKAGE MANIFEST / SIGNING / TRUST
+
+統一Manifestを導入してください。
+
+例：
+
+`bmddos-nexus.json`
+
+必要項目：
+
+- manifest_version
+- project_id
+- package_id
+- project_name
+- version
+- publisher_id
+- publisher_key_id
+- publisher_public_key_fingerprint
+- category
+- description
+- supported_platforms
+- required_bmddos_api
+- artifact_cid
+- sha256
+- package_size
+- dependencies
+- dependency_hashes
+- permissions
+- license_spdx
+- source_repository
+- original_project_id
+- fork_parent_release
+- created_at
+- release_signature
+
+## 12-1. Cryptographic Security
+
+- SHA-256
+- Ed25519
+- Trust Store
+- Trusted Key Fingerprint
+- Key Rotation
+- Key Revocation
+- Signature Verification
+
+公開鍵をパッケージの内部だけから信頼してはいけません。
+
+BM-DDOS側のTrust Storeで検証してください。
+
+署名が正しいことと、作品が安全であることは別問題です。
+
+## 12-2. Release Immutability
+
+公開済みリリースは不変にしてください。
+
+新しい内容を公開する場合は新しいバージョンを発行してください。
+
+署名・ハッシュ・ファイルサイズ・依存関係が一致しない場合はインストールを拒否してください。
+
+---
+
+# 13. EXTENSION SYSTEM & PERMISSIONS
+
+Nexusから取得した拡張機能をBM-DDOSに統合してください。
+
+必要機能：
+
+- Extension Manager
+- Extension Install
+- Extension Update
+- Extension Remove
+- Extension Enable / Disable
+- Extension Permissions
+- Extension Runtime
+- Extension Logs
+- Extension Health
+- Dependency Manager
+- Rollback
+
+権限例：
+
+- READ_EVENTS
+- READ_TELEMETRY
+- READ_FINDINGS
+- CREATE_REPORT
+- ACCESS_DEFENSE_API
+- REGISTER_AGENT
+- ACCESS_SANDBOX_API
+- MANAGE_EXTENSION_SETTINGS
+- REQUEST_NETWORK_ACCESS
+- REQUEST_FILE_ACCESS
+- REQUEST_RUNTIME_EXECUTION
+
+必要最小限の権限を要求してください。
+
+拡張機能が要求した権限以上の操作をできないようにしてください。
+
+## 13-1. Isolated Execution
+
+拡張機能をBM-DDOS本体と分離して実行してください。
+
+- Non-root
+- CPU Limit
+- Memory Limit
+- Execution Timeout
+- File Access Control
+- Network Access Control
+- API Capability Control
+- Process Monitoring
+- Safe Shutdown
+
+実VMやSandboxが利用できない場合はMOCK / BLOCKEDとして区別してください。
+
+拡張機能にBM-DDOSの管理者秘密情報を渡してはいけません。
+
+---
+
+# 14. FORK / MODIFIED SOFTWARE
+
+GitHubのFork機能を実装してください。
+
+他の開発者が公開した作品を改良し、新しいバージョンとして公開できるようにしてください。
+
+必要情報：
+
+- Original Project ID
+- Original Publisher
+- Original Release
+- Fork Project ID
+- Fork Developer
+- Parent Version
+- Change Log
+- License
+- Dependencies
+- Source Repository
+- Release Signature
+
+元の開発者への帰属情報を保持してください。
+
+ライセンスが派生公開を許可していることを確認してください。
+
+ライセンス不明の場合は公開を制限してください。
+
+元のソフトウェアと改良版を比較できる画面を用意してください。
+
+派生作品に元作品の公式認定を自動で引き継いではいけません。
+
+---
+
+# 15. VERIFIED BADGE / OFFICIAL SYSTEM
+
+公式チェックマーク制度を実装してください。
+
+以下の4種類に分けてください。
+
+1. VERIFIED DEVELOPER
+2. OFFICIAL PROJECT
+3. SIGNED RELEASE
+4. SECURITY REVIEWED
+
+意味：
+
+VERIFIED DEVELOPER：
+開発者アカウントの確認が完了。
+
+OFFICIAL PROJECT：
+BM-DDOS運営者が公式作品として認定。
+
+SIGNED RELEASE：
+登録済み開発者署名を検証済み。
+
+SECURITY REVIEWED：
+公開済みの審査項目を通過。
+
+バッジの付与と剥奪は認可された管理者だけが実行できます。
+
+審査の内容、日時、審査対象バージョン、結果を記録してください。
+
+チェックマークだけで完全安全を保証してはいけません。
+
+---
+
+# 16. DEVELOPER COMMUNITY
+
+以下を実装してください。
+
+- Developer Profile
+- Follow
+- Favorite
+- Reviews
+- Ratings
+- Comments
+- Notifications
+- New Releases
+- Trending
+- Download History
+- Project Update Feed
+- Fork Relationships
+- Abuse Reporting
+- Developer Activity
+
+レビューやダウンロード数の不正操作を防止してください。
+
+実際のイベントに基づいて統計を計算してください。
+
+架空の人気ランキングやインストール数を表示してはいけません。
+
+規約・ライセンス・プライバシーポリシー・削除申請・異議申し立ての仕組みを設計してください。
+
+---
+
+# 17. UPDATE & VERSION MANAGEMENT
+
+必要機能：
+
+- Update Detection
+- Update Notification
+- Release Notes
+- Version Comparison
+- Signature Verification
+- Hash Verification
+- Dependency Check
+- Permission Change Review
+- User Approval
+- Rollback
+- Revocation
+
+更新時に権限が追加された場合は必ず再承認を要求してください。
+
+署名が不一致の場合は更新を拒否してください。
+
+失効済みの公開鍵やバージョンの取得を拒否してください。
+
+古い安全なバージョンへの意図しないダウングレードを防止してください。
+
+---
+
+# 18. RED TEAM / BLUE TEAM / TARGET DEFENSE
+
+この3つの責任範囲を明確にしてください。
+
+**Red Team**
+
+専用のローカル検証環境で、許可された安全なテストケースのみを実行。
+
+**Blue Team**
+
+検証の管理、イベント収集、防御状態の監視、証拠保全、結果分析。
+
+**Target Defense**
+
+アップロードされ、Defense Runtime Managerで起動された実際の検証対象製品。
+
+第三者ネットワークや外部の本番システムには攻撃しないでください。
+
+防御能力の測定では以下を分離してください。
+
+- Detection
+- Blocking
+- Isolation
+- Recovery
+- False Positive
+- False Negative
+- MTTD
+- MTTB
+- MTTI
+
+検知したことと遮断できたことを同一視しないでください。
+
+VMを停止したことと脆弱性を修正したことを同一視しないでください。
+
+シミュレーションを実際の攻撃耐性の証明として扱わないでください。
+
+Defense RuntimeがREADYでなければRed Teamを実行してはいけません。
+
+---
+
+# 19. PERFORMANCE & METRICS
+
+すべての数値には次を記録してください。
+
+- Metric Name
+- Target
+- Measurement Method
+- Sample Count
+- Start Time
+- End Time
+- Unit
+- Average
+- p95
+- Maximum
+- Environment
+- Measured / Simulated / Estimated
+
+性能値を設計値と実測値で混同しないでください。
+
+`step_delay_sec=0.0`の高速テストを実時間検証として報告してはいけません。
+
+P2Pダウンロード速度も実際の通信測定値のみ表示してください。
+
+---
+
+# 20. DATA MODEL & API
+
+既存SQLiteを調査してMigrationを設計してください。
+
+候補テーブル：
+
+- users
+- user_sessions
+- developer_profiles
+- publisher_keys
+- projects
+- releases
+- artifacts
+- manifests
+- dependencies
+- permissions
+- categories
+- forks
+- reviews
+- favorites
+- installs
+- updates
+- badges
+- security_reviews
+- abuse_reports
+- moderation_actions
+- p2p_providers
+- p2p_announcements
+- audit_events
+- defense_systems
+- defense_profiles
+- runtime_instances
+- runtime_events
+- health_checks
+- extension_installations
+- extension_permissions
+
+Cloudflare D1とBM-DDOSローカルDBの役割を分離してください。
+
+秘密鍵をクラウドDBに保管しないでください。
+
+API例：
+
+`/api/v1/auth/*`
+`/api/v1/users/*`
+`/api/v1/developers/*`
+`/api/v1/projects/*`
+`/api/v1/releases/*`
+`/api/v1/forks/*`
+`/api/v1/reviews/*`
+`/api/v1/badges/*`
+`/api/v1/p2p/*`
+`/api/v1/desktop/*`
+`/api/v1/extensions/*`
+`/api/v1/defense/*`
+`/api/v1/runtime/*`
+
+すべてのAPIで認証・認可・入力検証・レート制限・監査ログを実装してください。
+
+---
+
+# 21. SECURITY THREAT MODEL
+
+以下を独立監査してください。
+
+- Account Takeover
+- Credential Stuffing
+- Session Hijacking
+- CSRF
+- XSS
+- SSRF
+- DNS Rebinding
+- Host Header Injection
+- DHT Poisoning
+- Sybil Attack
+- Malicious Peer
+- Corrupted Package
+- Publisher Key Theft
+- Invalid Signature
+- Package Substitution
+- Dependency Confusion
+- Typosquatting
+- Replay Attack
+- Downgrade Attack
+- Archive Path Traversal
+- ZIP Bomb
+- Malicious Extension
+- Permission Abuse
+- Malicious Fork
+- Fake Reviews
+- Fake Install Counts
+- Unauthorized Publisher
+- Supply Chain Attack
+- Malicious Startup Command
+- Runtime Escape
+- Sandbox Misconfiguration
+- Defense Process Crash
+- Host Resource Exhaustion
+
+各問題についてFinding IDを付けてください。
+
+深刻度・再現条件・証拠・修正・残存リスクを記録してください。
+
+---
+
+# 22. FRONTEND E2E TEST
+
+BM-DDOS既存の9画面を維持したうえで、NexusとDefense Runtimeの画面を統合してください。
+
+実ブラウザで可能な範囲を検証してください。
+
+必要な操作：
+
+- Login
+- Navigation
+- Search
+- Project Detail
+- Developer Profile
+- Publish
+- Install Intent
+- Installation Progress
+- Signature Status
+- Update
+- Fork
+- Review
+- Defense Registration
+- Startup Configuration
+- Health Check
+- Red Team Gate
+- Runtime Shutdown
+- Evidence Export
+
+Playwright等が既にある場合は利用してください。
+
+無断インストールは行わないでください。
+
+ツールが利用できない場合はBLOCKEDとして残してください。
+
+---
+
+# 23. FAULT INJECTION & RECOVERY
+
+隔離ローカル環境で次を検証してください。
+
+- DB Write Failure
+- SQLite Lock
+- Disk Full Simulation
+- P2P Peer Disconnect
+- Invalid Chunk
+- Download Interruption
+- Package Verification Failure
+- Signature Failure
+- Runtime Crash
+- Health Check Failure
+- Defense Engine Timeout
+- Red Team Timeout
+- Blue Team Failure
+- Extension Crash
+- Update Failure
+- Rollback Failure
+- Process Interruption
+- Invalid API Input
+- Concurrent Requests
+
+失敗した場合に成功と偽装しないでください。
+
+不完全なパッケージをインストールしないでください。
+
+防衛システムがクラッシュした場合はRed Teamを一時停止してください。
+
+必要な証拠を保存して安全停止してください。
+
+---
+
+# 24. IMPLEMENTATION PHASES
+
+順番に実装してください。
+
+## Phase 0 — READ-ONLY AUDIT
+
+既存BM-DDOSの調査。
+
+作成：
+
+- EXISTING_SYSTEM_AUDIT.md
+- SECURITY_FINDINGS.md
+- IMPLEMENTATION_GAPS.md
+- DEPENDENCY_MAP.md
+- BASELINE_HASH_MANIFEST.json
+
+## Phase 1 — CORE SECURITY HARDENING
+
+認証、RBAC、CSRF、Origin、Trust Anchor、署名、秘密情報管理を修正。
+
+## Phase 2 — DEFENSE RUNTIME MANAGER
+
+防衛システム登録、起動設定、隔離実行、Health Check、Readiness Gate。
+
+## Phase 3 — NEXUS WEBSITE FOUNDATION
+
+Cloudflare向けWeb画面、ローカル開発環境、検索、カテゴリー、作品ページ。
+
+## Phase 4 — ACCOUNTS & DEVELOPER SYSTEM
+
+アカウント、開発者プロフィール、作品管理。
+
+## Phase 5 — PUBLISH / MANIFEST / SIGNING
+
+作品公開、Release、Manifest、署名、Trust Store。
+
+## Phase 6 — P2P DISTRIBUTION
+
+ローカル複数Peerで実際のパッケージ転送を検証。
+
+## Phase 7 — DESKTOP CONNECTOR
+
+WebサイトからBM-DDOSへ安全にインストール要求を送る。
+
+## Phase 8 — INSTALL / UPDATE / EXTENSION RUNTIME
+
+パッケージ検証、インストール、更新、権限管理、隔離実行。
+
+## Phase 9 — FORK / COMMUNITY / BADGES
+
+派生ソフトウェア、レビュー、開発者コミュニティ、公式認定。
+
+## Phase 10 — INTEGRATION / REGRESSION
+
+BM-DDOS既存機能とNexusの統合。
+
+## Phase 11 — FINAL SECURITY VALIDATION
+
+独立セキュリティ検証、障害試験、E2E、性能測定。
+
+## Phase 12 — FINAL REPORT
+
+完了範囲・未実装・BLOCKED・残存リスクを証拠付きで報告。
+
+途中で計画書だけ作成して終了してはいけません。
+
+安全に実装可能な範囲は実装まで進めてください。
+
+---
+
+# 25. REQUIRED DELIVERABLES
+
+`docs/v2_ultimate/`
+
+以下を作成してください。
+
+1. `V2_EXECUTIVE_SUMMARY.md`
+2. `V2_EXISTING_SYSTEM_AUDIT.md`
+3. `V2_ARCHITECTURE.md`
+4. `V2_CORE_SECURITY_REPORT.md`
+5. `V2_AUTHENTICATION_REPORT.md`
+6. `V2_DEFENSE_RUNTIME_REPORT.md`
+7. `V2_DEFENSE_READINESS_REPORT.md`
+8. `V2_NEXUS_PRODUCT_SPEC.md`
+9. `V2_NEXUS_UI_REPORT.md`
+10. `V2_CLOUDFLARE_REPORT.md`
+11. `V2_P2P_PROTOCOL_REPORT.md`
+12. `V2_P2P_TEST_REPORT.md`
+13. `V2_DESKTOP_CONNECTOR_REPORT.md`
+14. `V2_PACKAGE_MANIFEST_SPEC.md`
+15. `V2_SIGNING_AND_TRUST_REPORT.md`
+16. `V2_EXTENSION_PERMISSION_REPORT.md`
+17. `V2_FORK_AND_LICENSE_REPORT.md`
+18. `V2_DEVELOPER_COMMUNITY_REPORT.md`
+19. `V2_THREAT_MODEL.md`
+20. `V2_API_SPEC.md`
+21. `V2_DATABASE_MIGRATION_REPORT.md`
+22. `V2_FRONTEND_E2E_REPORT.md`
+23. `V2_FAULT_INJECTION_REPORT.md`
+24. `V2_PERFORMANCE_REPORT.md`
+25. `V2_REGRESSION_REPORT.md`
+26. `V2_REMAINING_RISKS.md`
+27. `V2_RELEASE_READINESS.md`
+28. `V2_SHA256_MANIFEST.json`
+29. `V2_EVIDENCE_MANIFEST.json`
+30. `V2_FINAL_REPORT.md`
+
+---
+
+# 26. EVIDENCE CLASSIFICATION
+
+すべての機能とテストに次の分類を使用してください。
+
+- TESTED
+- STATICALLY_VERIFIED
+- SIMULATED
+- DESIGN_ONLY
+- BLOCKED
+- SKIPPED
+- FAILED
+- NOT_VERIFIED
+
+以下を混同してはいけません。
+
+- MOCK_VM / REAL_VM
+- LOCAL_HEURISTIC / REAL_LLM
+- DESIGN_ONLY / IMPLEMENTED
+- SIMULATED_P2P / REAL_P2P
+- LOCAL_SIGNED / EXTERNAL_TIMESTAMP_VERIFIED
+- DETECTED / BLOCKED
+- PROCESS_ALIVE / DEFENSE_READY
+
+ローカル複数Peerで転送した結果を、インターネット全体のP2Pネットワークが完成した証明にしてはいけません。
+
+---
+
+# 27. FINAL ACCEPTANCE CRITERIA
+
+以下をすべて個別評価してください。
+
+| 項目 | 合格条件 |
+|---|---|
+| Core Security | 認証・認可・入力検証を確認 |
+| Evidence Integrity | 信頼済み公開鍵と署名を検証 |
+| Defense Runtime | 登録・起動・監視・安全停止を確認 |
+| Readiness Gate | 防衛READY前のRed Teamを拒否 |
+| Nexus Website | 主要画面・検索が動作 |
+| Accounts | 安全な登録・ログイン |
+| Developer System | プロフィール・作品管理 |
+| Publishing | ManifestとRelease生成 |
+| Signing | 公開鍵信頼照合と署名検証 |
+| P2P | ローカル複数Peer間で実転送 |
+| Desktop Connector | 安全なペアリング |
+| Auto Install | 検証後の内部インストール |
+| Extension Runtime | 権限・実行範囲を制限 |
+| Fork | 派生関係とライセンスを追跡 |
+| Badges | 認定権限と審査履歴 |
+| Cloudflare | ローカル構成とデプロイ設定を確認 |
+| E2E | 主要ユーザー操作を検証 |
+| Regression | 既存テストを維持 |
+| Evidence | 全結果を証拠で追跡可能 |
+
+重大なセキュリティ問題が残っている場合はリリース可能と判断しないでください。
+
+---
+
+# 28. FINAL STATUS
+
+最終状態は次のいずれかです。
+
+- `V2_IMPLEMENTATION_COMPLETE`
+- `V2_IMPLEMENTED_WITH_WARNINGS`
+- `V2_RELEASE_BLOCKED`
+- `V2_VERIFICATION_INCOMPLETE`
+
+全機能を一度に実装できなかった場合も、完成した部分を明確に報告し、残りは優先順位と具体的な次の実装内容を提示してください。
+
+Cloudflare本番公開、外部Peerネットワーク公開、実VMの導入・構成変更は明示的承認がない限り実行しないでください。
+
+---
+
+# 29. FINAL EXECUTION PRINCIPLES
+
+最も重要な原則：
+
+1. 既存BM-DDOSを壊さない。
+2. 実装と設計を混同しない。
+3. 実測と模擬を混同しない。
+4. 実際に起動していない防衛システムを起動済みと表示しない。
+5. 実際に遮断できていない攻撃を遮断成功と報告しない。
+6. 署名が有効という理由だけでソフトウェアを安全と断定しない。
+7. P2PのPeer数を信頼性の証明にしない。
+8. 開発者の秘密鍵をクラウドへ保存しない。
+9. 拡張機能の権限を最小化する。
+10. ユーザーに無断でプログラムを実行しない。
+11. 有料サービスへの無断接続・課金をしない。
+12. すべての重要結果に再現可能な証拠を残す。
+
+**BM-DDOS v2.0の最終目標は、世界中の開発者が自分の防衛システム・拡張機能・アプリケーションを公開し、ユーザーが安全に取得・実行・改良できる、分散型の開発者エコシステムを構築することです。**
+
+BM-DDOS Nexusが世界の開発者にとって使いやすいマーケットプレイスとなり、BM-DDOS Coreがその安全性と検証を支え、Defense Runtime Managerが実際の防衛製品の稼働と能力を評価する構造を完成させてください。
+
+**計画書だけで終了せず、実装・テスト・修正・独立検証まで実行してください。**
